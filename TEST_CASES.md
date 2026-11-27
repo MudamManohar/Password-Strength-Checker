@@ -106,7 +106,7 @@ and "Add a special character such as ! @ # $ % & *."
 cd Desktop/hari
 
 # Interactive: type each password from the tables and compare
-python main.py
+python main/webapp.py
 
 # Automated: the same logic is verified by the unit tests
 python -m unittest discover -s tests -t . -v

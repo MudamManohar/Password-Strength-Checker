@@ -1,16 +1,13 @@
 # Runtime dependencies
 # --------------------
-# The application only uses the Python standard library:
-#   tkinter  - GUI toolkit (bundled with the python.org installer on Windows)
-#   re, math, enum, dataclasses - standard modules
-#
-# Linux users may need to install the Tk package from the OS repository:
-#   sudo apt install python3-tk
-#
-# Therefore no "pip install" is required to run the project.
+# Flask serves the web version (main/webapp.py) and is required by Vercel.
+flask>=3.0
 
-# Optional: browser version (python webapp.py)
-#   pip install "flask>=3.0"
+# The desktop GUI (desktop.py) needs no third-party packages: it uses only the
+# standard library (tkinter, re, math, enum, dataclasses).
+#
+# Linux users may need the Tk package from the OS repository:
+#   sudo apt install python3-tk
 #
 # Optional: only needed to regenerate the README screenshots
 # (python scripts/make_screenshots.py):

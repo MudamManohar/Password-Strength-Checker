@@ -78,12 +78,14 @@ Weak, and a known/common password is always capped at Weak.
 | `dataclasses` / `enum` | Immutable report objects and strength levels |
 | `math` | Entropy estimation |
 | `unittest` | Automated testing of the analyser |
-| Flask *(optional)* | Browser front-end (`webapp.py`) that reuses the same engine |
-| HTML / CSS / JavaScript *(optional)* | Web interface in `templates/` and `static/` |
+| Flask | Browser front-end (`main/webapp.py`) that reuses the same engine |
+| HTML / CSS / JavaScript | Web interface in `templates/` and `static/` |
+| Vercel | Serverless hosting for the web version (`vercel.json`) |
 | Pillow *(optional)* | Only used by `scripts/make_screenshots.py` |
 
-No third-party runtime dependency is required - Tkinter ships with the standard
-python.org installer.
+The **desktop application** needs no third-party package - Tkinter ships with
+the python.org installer. The **web version** needs Flask (`pip install -r
+requirements.txt`), which Vercel installs automatically.
 
 ---
 
@@ -108,14 +110,14 @@ sudo apt install python3-tk        # Debian / Ubuntu
 cd Desktop/hari
 ```
 
-### 3. Run the application
+### 3. Run the desktop application
 
 ```bash
-python main.py
+python desktop.py
 ```
 
 No `pip install` step is needed. On Windows you can also double-click
-`main.py`, or run it from any IDE (VS Code, PyCharm, IDLE).
+`desktop.py`, or run it from any IDE (VS Code, PyCharm, IDLE).
 
 ### 4. Run the tests
 
@@ -123,17 +125,44 @@ No `pip install` step is needed. On Windows you can also double-click
 python -m unittest discover -s tests -t . -v
 ```
 
-### 5. (Optional) Run the browser version
+### 5. Run the browser version
 
 ```bash
-pip install flask
-python webapp.py
+pip install -r requirements.txt
+python main/webapp.py
 ```
 
 Then open <http://127.0.0.1:5000>. It uses the same scoring engine and the same
 weak-password list as the desktop application.
 
-### 6. (Optional) Regenerate the screenshots
+### 6. Deploy the web version to Vercel
+
+The repository is already configured for Vercel:
+
+| File | Purpose |
+|------|---------|
+| `main/webapp.py` | WSGI entrypoint; exposes the Flask instance `app` |
+| `vercel.json` | Builds `main/webapp.py` with `@vercel/python` and routes every request to it |
+| `pyproject.toml` | Project metadata and the Flask dependency |
+| `requirements.txt` | Packages Vercel installs during the build |
+| `.vercelignore` | Keeps tests, screenshots and reports out of the bundle |
+
+```bash
+npm install -g vercel          # once
+vercel login                   # opens the browser
+vercel                         # preview deployment
+vercel --prod                  # production deployment
+```
+
+No environment variables, database or build command are required. Check a
+deployment with `GET /healthz`, which returns `{"status": "ok"}`.
+
+> **Paths matter:** the entrypoint must stay at `main/webapp.py` and must keep
+the module-level name `app`, otherwise Vercel cannot find the WSGI callable.
+> `main/webapp.py` adds the project root to `sys.path` itself, so
+> `password_checker` is importable from inside the `main/` folder.
+
+### 7. (Optional) Regenerate the screenshots
 
 ```bash
 pip install pillow
@@ -165,7 +194,7 @@ reason spelled out:
 
 ![Empty state](screenshots/empty.png)
 
-**Browser version** (`python webapp.py` → <http://127.0.0.1:5000>):
+**Browser version** (`python main/webapp.py` → <http://127.0.0.1:5000>):
 
 ![Web interface](screenshots/web_ui.png)
 
@@ -176,12 +205,18 @@ reason spelled out:
 ```
 hari/
 │
-├── main.py                          # entry point: python main.py (desktop GUI)
-├── webapp.py                        # optional browser version: python webapp.py
+├── desktop.py                       # desktop entry point: python desktop.py
 ├── README.md                        # this file
 ├── REPORT.md                        # complete project report
 ├── TEST_CASES.md                    # sample test cases and outputs
-├── requirements.txt                 # dependencies (standard library only)
+├── requirements.txt                 # Flask (web version)
+├── pyproject.toml                   # project metadata and dependencies
+├── vercel.json                      # Vercel build + routing configuration
+├── .vercelignore                    # files excluded from the Vercel bundle
+│
+├── main/                            # web deployment package
+│   ├── __init__.py
+│   └── webapp.py                    # Flask app (WSGI entrypoint for Vercel)
 │
 ├── password_checker/                # application package
 │   ├── __init__.py                  # public API
@@ -212,7 +247,8 @@ hari/
 | `common_passwords.py` | Data only: the weak-password list, common roots, leetspeak table |
 | `strength.py` | All rules, scoring, level mapping, suggestions and explanations |
 | `gui.py` | Widgets, real-time input handling and rendering of a report |
-| `main.py` | Environment checks and application start-up |
+| `desktop.py` | Environment checks and desktop application start-up |
+| `main/webapp.py` | Flask routes, JSON API and the Vercel entrypoint |
 
 ### Design notes
 

@@ -1,14 +1,16 @@
 """
-main.py
-=======
-Entry point for the Password Strength Checker.
+desktop.py
+==========
+Entry point for the Password Strength Checker desktop (Tkinter) application.
 
 Run with:
-    python main.py
+    python desktop.py
 
 The file is intentionally tiny: it only checks the runtime environment and
 hands control to the GUI module, so that ``password_checker`` stays importable
 and testable on machines without a display server.
+
+The web version used for Vercel deployment lives in ``main/webapp.py``.
 """
 
 from __future__ import annotations

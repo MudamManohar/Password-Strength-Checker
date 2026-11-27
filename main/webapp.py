@@ -1,28 +1,49 @@
 """
-webapp.py
-=========
-Optional browser front-end for the Password Strength Checker.
+main/webapp.py
+==============
+Flask front-end for the Password Strength Checker, and the WSGI entrypoint
+used by Vercel (``app`` is the object Vercel's Python runtime looks for).
 
-The desktop Tkinter application (``main.py``) remains the primary deliverable;
-this module only exposes the *same* :class:`PasswordAnalyzer` over HTTP so the
-project can also be demonstrated in a browser.
+The desktop Tkinter application (``desktop.py``) remains the primary
+deliverable; this module only exposes the *same* :class:`PasswordAnalyzer`
+over HTTP so the project can also be demonstrated in a browser.
 
-Run with:
-    python webapp.py
+Local run:      python main/webapp.py     ->  http://127.0.0.1:5000
+Deployment:     Vercel, configured in ``vercel.json``
+Requires Flask:  pip install -r requirements.txt
 
-Then open http://127.0.0.1:5000
-
-Requires Flask (``pip install flask``). The password is analysed in memory and
-is never logged or written to disk.
+The password is analysed in memory and is never logged or written to disk.
 """
 
 from __future__ import annotations
 
-from flask import Flask, jsonify, render_template, request
+import os
+import sys
 
-from password_checker.strength import PasswordAnalyzer
+# --------------------------------------------------------------------------
+# Import path bootstrap.
+# --------------------------------------------------------------------------
+# Locally the project root is the working directory, so ``import
+# password_checker`` just works. On Vercel this file is the entrypoint and the
+# interpreter is started inside ``main/``, so the root (one level up) has to be
+# added to sys.path before the package can be imported.
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
 
-app = Flask(__name__)
+from flask import Flask, jsonify, render_template, request  # noqa: E402
+
+from password_checker.strength import PasswordAnalyzer  # noqa: E402
+
+# Templates and static files live in the project root, not next to this module,
+# so their locations are passed explicitly. Without this Flask would look for
+# ``main/templates`` and return 500s in production.
+app = Flask(
+    __name__,
+    template_folder=os.path.join(PROJECT_ROOT, "templates"),
+    static_folder=os.path.join(PROJECT_ROOT, "static"),
+)
+
 analyzer = PasswordAnalyzer()          # one shared, stateless analyser
 
 # Refuse to analyse absurdly large payloads instead of tying up the worker.
@@ -55,6 +76,12 @@ def report_to_dict(password: str) -> dict:
 def index():
     """Render the single-page interface."""
     return render_template("index.html")
+
+
+@app.get("/healthz")
+def healthz():
+    """Cheap health check for uptime monitors and deployment smoke tests."""
+    return jsonify({"status": "ok"}), 200
 
 
 @app.post("/api/analyse")

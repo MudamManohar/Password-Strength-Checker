@@ -119,7 +119,7 @@ The application follows a **model-view separation**:
 
 ```
                  +--------------------------------+
-                 |          main.py               |
+                 |         desktop.py             |
                  |  environment check + start-up  |
                  +---------------+----------------+
                                  |
@@ -150,7 +150,7 @@ display.
 
 | Module | Contents | Responsibility |
 |--------|----------|----------------|
-| `main.py` | `main()` | Import guard, friendly error message, start the GUI |
+| `desktop.py` | `main()` | Import guard, friendly error message, start the GUI |
 | `password_checker/common_passwords.py` | `WEAK_PASSWORDS`, `COMMON_ROOTS`, `LEET_TRANSLATION`, `normalise()` | Data and text normalisation only |
 | `password_checker/strength.py` | `PasswordAnalyzer`, `PasswordCriteria`, `PasswordReport`, `StrengthLevel` | All evaluation logic |
 | `password_checker/gui.py` | `PasswordStrengthApp`, `StrengthMeter` | All presentation logic |
@@ -436,7 +436,7 @@ tags, and the verdict line takes the level's accent colour.
 | Very long paste (> 512 chars) | Truncated before analysis to protect the UI |
 | Unexpected exception during analysis | Caught in `_refresh`, reported in the status bar |
 | Window closed while a timer is pending | Pending `after()` job cancelled in `_on_close` |
-| Tkinter not installed | `main.py` prints an actionable message and exits with code 1 |
+| Tkinter not installed | `desktop.py` prints an actionable message and exits with code 1 |
 | Clipboard copy with empty report | Silently ignored |
 
 ### 5.6 Test harness
@@ -611,7 +611,7 @@ teaches the user instead of merely rejecting them.
 
 ```bash
 cd Desktop/hari
-python main.py                            # start the GUI
+python desktop.py                         # start the GUI
 python -m unittest discover -s tests -t . -v   # run the 19 tests
 ```
 
@@ -619,7 +619,7 @@ python -m unittest discover -s tests -t . -v   # run the 19 tests
 
 | File | Lines (approx.) | Purpose |
 |------|-----------------|---------|
-| `main.py` | 42 | Entry point and environment check |
+| `desktop.py` | 44 | Entry point and environment check |
 | `password_checker/__init__.py` | 22 | Public API and version |
 | `password_checker/common_passwords.py` | 167 | Data: weak list, roots, leet table |
 | `password_checker/strength.py` | 580 | Scoring engine |

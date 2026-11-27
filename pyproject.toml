@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "password-strength-checker"
+version = "1.0.0"
+description = "Cybersecurity mini project: a Python password strength checker with a Tkinter desktop GUI and a Flask web version."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Mudam Manohar" }]
+keywords = ["cybersecurity", "password-strength", "tkinter", "flask", "mini-project"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Environment :: Console",
+  "Environment :: Web Environment",
+  "Framework :: Flask",
+]
+dependencies = ["flask>=3.0"]
+
+[project.optional-dependencies]
+screenshots = ["pillow>=10.0"]
+
+[project.scripts]
+password-strength-checker = "desktop:main"
+
+[tool.setuptools]
+py-modules = ["desktop"]
+
+[tool.setuptools.packages.find]
+include = ["password_checker*", "main*"]
