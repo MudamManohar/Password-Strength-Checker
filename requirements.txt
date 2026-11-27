@@ -1,0 +1,17 @@
+# Runtime dependencies
+# --------------------
+# The application only uses the Python standard library:
+#   tkinter  - GUI toolkit (bundled with the python.org installer on Windows)
+#   re, math, enum, dataclasses - standard modules
+#
+# Linux users may need to install the Tk package from the OS repository:
+#   sudo apt install python3-tk
+#
+# Therefore no "pip install" is required to run the project.
+
+# Optional: browser version (python webapp.py)
+#   pip install "flask>=3.0"
+#
+# Optional: only needed to regenerate the README screenshots
+# (python scripts/make_screenshots.py):
+#   pip install "pillow>=10.0"

@@ -1,0 +1,219 @@
+/* ---------------------------------------------------------------------------
+   Password Strength Checker - web front-end
+   Mirrors the palette and card layout of the Tkinter desktop application.
+--------------------------------------------------------------------------- */
+
+:root {
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --text: #1f2933;
+  --muted: #66727d;
+  --border: #d8dee4;
+  --track: #e6ebef;
+  --good: #1e8449;
+  --bad: #c0392b;
+  --weak: #e74c3c;
+  --medium: #f39c12;
+  --strong: #2ecc71;
+  --very-strong: #1abc9c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.shell {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 18px 40px;
+}
+
+header { margin-bottom: 16px; }
+
+h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: -0.3px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* --- cards ------------------------------------------------------------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .columns { grid-template-columns: 1fr; }
+}
+
+/* --- input ------------------------------------------------------------- */
+.label {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.entry-row { display: flex; gap: 8px; }
+
+input[type="password"],
+input[type="text"] {
+  flex: 1;
+  padding: 10px 12px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 15px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  outline: none;
+  color: var(--text);
+  background: #fff;
+}
+
+input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+button.ghost {
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #e6ebef;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.ghost:hover { background: #d5dde4; }
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 14px 0 12px;
+}
+
+/* --- meter ------------------------------------------------------------- */
+.meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.level { font-size: 15px; }
+.score { font-weight: 700; font-size: 13px; }
+
+.track {
+  height: 14px;
+  background: var(--track);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 6px 0 8px;
+}
+
+.bar {
+  height: 100%;
+  width: 0%;
+  background: var(--track);
+  border-radius: 3px;
+  transition: width 160ms ease, background-color 160ms ease;
+}
+
+.meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* --- lists ------------------------------------------------------------- */
+ul { list-style: none; margin: 0; padding: 0; }
+
+.criteria li {
+  padding: 3px 0;
+  font-size: 13px;
+  color: var(--muted);          /* neutral until a password is typed */
+}
+
+.criteria li::before {
+  content: "\2717  ";
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.criteria li.pass::before { content: "\2713  "; color: var(--good); }
+.criteria li.pass { color: var(--good); }
+.criteria li.fail { color: var(--bad); }
+.criteria li.fail::before { color: var(--bad); }
+
+.suggestions li {
+  position: relative;
+  padding-left: 16px;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.suggestions li::before {
+  content: "\2022";
+  position: absolute;
+  left: 2px;
+  color: var(--muted);
+}
+
+/* --- detail panel ------------------------------------------------------ */
+.detail {
+  margin: 0;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 10px 12px;
+  background: #fbfcfd;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.pass { color: var(--good); }
+.fail { color: var(--bad); }
+.muted { color: var(--muted); }
+
+.status {
+  margin: 12px 2px 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.status.error { color: var(--bad); }
+
+/* Level colours applied by app.js */
+.level.weak { color: var(--weak); }
+.level.medium { color: var(--medium); }
+.level.strong { color: var(--strong); }
+.level.very-strong { color: var(--very-strong); }

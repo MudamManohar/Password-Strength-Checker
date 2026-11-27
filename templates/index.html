@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Password Strength Checker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>Password Strength Checker</h1>
+      <p class="subtitle">Cybersecurity mini project &middot; analysed locally, never stored</p>
+    </header>
+
+    <!-- Password input -->
+    <section class="card">
+      <label for="password" class="label">Enter password</label>
+      <div class="entry-row">
+        <input id="password" type="password" autocomplete="off" spellcheck="false"
+               placeholder="Type a password..." />
+        <button id="toggle" type="button" class="ghost">Show</button>
+      </div>
+
+      <hr class="rule" />
+
+      <!-- Strength meter -->
+      <div class="meter-head">
+        <strong id="level" class="level muted">Waiting for input...</strong>
+        <span id="score" class="score">0 / 100</span>
+      </div>
+      <div class="track"><div id="bar" class="bar"></div></div>
+      <p id="meta" class="meta"></p>
+    </section>
+
+    <!-- Requirements + suggestions -->
+    <div class="columns">
+      <section class="card">
+        <h2>Requirements</h2>
+        <ul id="criteria" class="criteria">
+          <li data-key="length">At least 8 characters</li>
+          <li data-key="uppercase">Uppercase letter (A-Z)</li>
+          <li data-key="lowercase">Lowercase letter (a-z)</li>
+          <li data-key="digit">Number (0-9)</li>
+          <li data-key="special">Special character (!@#$...)</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Suggestions</h2>
+        <ul id="suggestions" class="suggestions">
+          <li class="muted">Start typing a password to see live feedback.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Detailed analysis -->
+    <section class="card">
+      <h2>Why? (detailed analysis)</h2>
+      <pre id="detail" class="detail">Type a password above.</pre>
+    </section>
+
+    <p id="status" class="status">Ready. Passwords are analysed locally and never stored.</p>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
